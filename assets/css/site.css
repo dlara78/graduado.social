@@ -225,3 +225,9 @@ a.contact-card:hover { color: var(--white); transform: translateY(-2px); backgro
 .footer-seal img { width: 170px; height: auto; }
 .about-text .kicker { color: var(--teal); }
 .about-text .kicker::before { background: var(--teal); }
+/* Llamada a la calculadora y página de la herramienta */
+.tool-cta { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.tool-cta > div { max-width: 680px; }
+.tool-cta p { color: var(--muted); font-size: 1.04rem; margin: 0; }
+@media (max-width: 760px) { .tool-cta { flex-direction: column; align-items: flex-start; } }
+.calc-section { background: linear-gradient(180deg, #e6eef8 0%, #ffffff 100%); padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(3rem, 6vw, 4.5rem); }

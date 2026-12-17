@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora de costes del empleo de hogar 2026 | Graduado Social</title>
+  <meta name="description" content="Calcula el salario neto, la cuota a la Seguridad Social y el coste anual de una empleada o empleado de hogar en 2026. Herramienta gratuita de José David Lara Rosa, Graduado Social.">
+  <link rel="canonical" href="https://graduado.social/calculadora-empleada-hogar.html">
+  <meta name="theme-color" content="#002b57">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Calculadora de costes del empleo de hogar 2026 | Graduado Social">
+  <meta property="og:description" content="Calcula el salario neto, la cuota a la Seguridad Social y el coste anual de una empleada o empleado de hogar en 2026. Herramienta gratuita de José David Lara Rosa, Graduado Social.">
+  <meta property="og:url" content="https://graduado.social/calculadora-empleada-hogar.html">
+  <meta property="og:image" content="https://graduado.social/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/css/calculadora.css">
+  <script src="/assets/js/calculadora.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="/" aria-label="Graduado Social, inicio"><img src="/assets/img/simbolo-gs.svg" alt="" width="70" height="40"><span>Graduado Social<small>David Lara Rosa</small></span></a>
+    <button class="nav-toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="nav" id="menu" aria-label="Principal">
+      <a href="/#servicios">Servicios</a>
+      <a href="/#como-trabajo">Cómo trabajo</a>
+      <a href="/#sobre-mi">Sobre mí</a>
+      <a href="/calculadora-empleada-hogar.html">Calculadora</a>
+      <a class="btn btn-primary" href="/#contacto">Contactar</a>
+    </nav>
+  </div>
+</header>
+<main id="contenido">
+<section class="page-hero">
+  <div class="container"><h1>Calculadora de costes del empleo de hogar</h1><p>Salario neto, cuota a la Seguridad Social y coste anual para la familia empleadora. Datos 2026.</p></div>
+</section>
+<section class="calc-section">
+  <div class="container calc">
+    <p class="tool-note"><strong>Cálculo orientativo.</strong> Aplica el Sistema Especial para Empleados de Hogar con los valores de 2026. Verifica siempre las cifras con la TGSS o consulta a un Graduado Social antes de formalizar un contrato. Los datos que introduces no salen de tu navegador.</p>
+<div class="calc-grid">
+
+  <!-- ============================================================
+       PANEL IZQUIERDO: formulario de entrada de datos
+       ============================================================ -->
+  <div class="input-panel">
+    <div class="card">
+      <div class="card-title">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        Datos del contrato
+      </div>
+      <div class="form-group" style="margin-bottom:18px">
+        <label>Modo de cálculo</label>
+        <div class="tab-group">
+          <button type="button" class="tab-btn entrada-tab active" onclick="setEntradaMode('horas')">Por horas</button>
+          <button type="button" class="tab-btn entrada-tab" onclick="setEntradaMode('bruto')">Por salario bruto</button>
+          <button type="button" class="tab-btn entrada-tab" onclick="setEntradaMode('neto')">Por salario neto</button>
+        </div>
+      </div>
+
+      <div id="entrada-horas-section">
+      <div class="form-group">
+        <label for="horas">Jornada</label>
+        <div class="tab-group">
+          <button type="button" class="tab-btn hora-tab active" onclick="setHoraMode('semana')">Horas / semana</button>
+          <button type="button" class="tab-btn hora-tab" onclick="setHoraMode('mes')">Horas / mes</button>
+        </div>
+        <div class="input-wrap">
+          <input type="number" id="horas" value="20" min="1" max="40" step="0.5">
+          <div class="input-unit" id="horaUnit">h/semana</div>
+        </div>
+        <div class="hint" id="horasHint">≈ 86,7 horas/mes · Jornada completa = 40 h/semana</div>
+      </div>
+      <div class="form-group">
+        <label>Modalidad de retribución</label>
+        <div class="radio-group">
+          <label class="radio-option" id="opt-hourly" onclick="setPago('hourly')">
+            <input type="radio" name="pago" value="hourly">
+            <div>
+              <div class="radio-label">Por horas — SMI 9,55 €/hora</div>
+              <div class="radio-desc">Todo incluido (prorratea pagas). Habitual en jornadas parciales.</div>
+            </div>
+          </label>
+          <label class="radio-option selected" id="opt-monthly" onclick="setPago('monthly')">
+            <input type="radio" name="pago" value="monthly" checked>
+            <div>
+              <div class="radio-label">Salario mensual fijo</div>
+              <div class="radio-desc">Con pagas extraordinarias separadas. Habitual en jornada completa.</div>
+            </div>
+          </label>
+        </div>
+      </div>
+      <div class="form-group" id="salario-group" style="display:none">
+        <label for="salarioMensual">Salario mensual bruto</label>
+        <div class="input-wrap">
+          <input type="number" id="salarioMensual" value="1221" min="0" step="10" oninput="recalcular()">
+          <div class="input-unit">€/mes</div>
+        </div>
+        <div class="hint" id="salarioHint">SMI 2026: 1.221 €/mes · <strong class="warn-strong">⚠ El SMI se actualiza cada año — verificar en BOE</strong></div>
+      </div>
+      <div class="form-group" id="pagas-group" style="display:none">
+        <label for="pagasAnuales">Pagas extraordinarias anuales</label>
+        <div class="input-wrap">
+          <input type="number" id="pagasAnuales" value="2442" min="0" step="10" oninput="recalcular()">
+          <div class="input-unit">€/año</div>
+        </div>
+        <div class="hint">Mínimo legal: 2 pagas × 30 días. Por defecto = 2 × salario mensual.</div>
+      </div>
+
+      </div><!-- /entrada-horas-section -->
+      <div id="entrada-bruto-group" class="form-group" style="display:none">
+        <label for="entradaBruto">Salario bruto mensual</label>
+        <div class="input-wrap">
+          <input type="number" id="entradaBruto" value="1221" min="0" step="10" oninput="recalcular()">
+          <div class="input-unit">€/mes</div>
+        </div>
+        <div class="hint" id="entradaBrutoHint">SMI 2026: 1.221 €/mes = jornada completa (160 h/mes). Pagas extras = 2 × mensual. Horas calculadas al SMI.</div>
+      </div>
+      <div id="entrada-neto-group" class="form-group" style="display:none">
+        <label for="entradaNeto">Salario neto mensual deseado</label>
+        <div class="input-wrap">
+          <input type="number" id="entradaNeto" value="900" min="0" step="10" oninput="recalcular()">
+          <div class="input-unit">€/mes</div>
+        </div>
+        <div class="hint" id="entradaNetoHint">Se calculará el bruto necesario y las horas equivalentes.</div>
+      </div>
+      <div id="pagas-modo-group" class="form-group" style="display:none">
+        <label for="pagasModo">Pagas extraordinarias</label>
+        <select id="pagasModo" onchange="recalcular()">
+          <option value="separadas">Separadas — 2 pagas al año (el salario introducido es el mensual base)</option>
+          <option value="prorrateadas">Prorrateadas — ya incluidas en el salario introducido</option>
+        </select>
+        <div class="hint" id="pagasModoHint">Con pagas separadas: SMI base = 1.221 €/mes · Con pagas prorrateadas: tarifa SMI = 9,55 €/h.</div>
+      </div>
+      <div class="form-group">
+        <label for="tipoContrato">Tipo de contrato</label>
+        <select id="tipoContrato" onchange="recalcular()">
+          <option value="indefinido">Indefinido / Fijo-discontinuo</option>
+          <option value="temporal">Temporal</option>
+        </select>
+      </div>
+      <div class="section-divider">Retribuciones adicionales (opcionales)</div>
+
+      <div class="form-group">
+        <label for="especie">Salario en especie mensual</label>
+        <div class="input-wrap">
+          <input type="number" id="especie" value="0" min="0" step="10" oninput="recalcular()">
+          <div class="input-unit">€/mes</div>
+        </div>
+        <div class="hint">Manutención, alojamiento, etc. Computa en la base de cotización.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="presencia">Horas de presencia — valor mensual</label>
+        <div class="input-wrap">
+          <input type="number" id="presencia" value="0" min="0" step="10" oninput="recalcular()">
+          <div class="input-unit">€/mes</div>
+        </div>
+        <div class="hint">Horas de disponibilidad sin trabajo activo (máx. 20 h/semana en cómputo mensual).</div>
+      </div>
+
+      <div class="form-group">
+        <label for="pernocta">Pernocta — valor mensual</label>
+        <div class="input-wrap">
+          <input type="number" id="pernocta" value="0" min="0" step="10" oninput="recalcular()">
+          <div class="input-unit">€/mes</div>
+        </div>
+      </div>
+      <div class="section-divider">Bonificaciones al empleador</div>
+      <div class="check-option" id="check-familia" onclick="toggleCheck('familiaNumerosa')">
+        <input type="checkbox" aria-label="Familia numerosa" id="familiaNumerosa" onchange="recalcular()">
+        <div>
+          <div class="check-label">Familia numerosa</div>
+          <div class="check-desc">45% en contingencias comunes (sustituye al 20% general). Solo aplicable a una persona contratada.</div>
+        </div>
+      </div>
+
+      <div class="check-option" id="check-mayor62" onclick="toggleCheck('mayor62')">
+        <input type="checkbox" aria-label="Trabajadora de 62 años o más" id="mayor62" onchange="recalcular()">
+        <div>
+          <div class="check-label">Trabajadora ≥ 62 años</div>
+          <div class="check-desc">Reducción adicional del 75% en contingencias comunes del empleador.</div>
+        </div>
+      </div>
+      <div class="section-divider">Retención IRPF</div>
+
+      <div class="form-group">
+        <label for="irpf">Tipo de retención IRPF</label>
+        <div class="input-wrap">
+          <input type="number" id="irpf" value="0" min="0" max="45" step="0.5" oninput="recalcular()">
+          <div class="input-unit">%</div>
+        </div>
+        <div class="hint">Mínimo habitual en hogar: 2%. Ajustar según situación personal de la trabajadora.</div>
+      </div>
+
+    </div><!-- /card -->
+  </div><!-- /input-panel -->
+
+  <!-- ============================================================
+       PANEL DERECHO: resultados del cálculo
+       Los valores se actualizan dinámicamente desde renderResults()
+       ============================================================ -->
+  <div class="results-panel">
+    <div class="card">
+      <div class="card-title">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        Resultado del cálculo
+      </div>
+      <div class="cs-block">
+        <div class="cs-salary">
+          <div class="cs-col">
+            <div class="cs-col-head">Salario bruto</div>
+            <div class="cs-row">
+              <span class="cs-label">Sin pagas prorrateadas</span>
+              <span class="cs-val" id="r-brutoSin">—</span>
+            </div>
+            <div class="cs-row">
+              <span class="cs-label">Con pagas prorrateadas</span>
+              <span class="cs-val" id="r-brutoCon">—</span>
+            </div>
+          </div>
+          <div class="cs-col">
+            <div class="cs-col-head">Salario neto aprox. (en mano)</div>
+            <div class="cs-row cs-deduct">
+              <span class="cs-label">− IRPF retenido (<span id="r-irpfPct">2</span>%)</span>
+              <span class="cs-val" id="r-irpfAmount">—</span>
+            </div>
+            <div class="cs-row cs-deduct">
+              <span class="cs-label">− Cuota SS trabajadora</span>
+              <span class="cs-val" id="r-cuotaTrabDed">—</span>
+            </div>
+            <div class="cs-row cs-neto">
+              <span class="cs-label">NETO sin pagas</span>
+              <span class="cs-val" id="r-netoSin">—</span>
+            </div>
+            <div class="cs-row cs-neto cs-neto-2">
+              <span class="cs-label">NETO con pagas</span>
+              <span class="cs-val" id="r-netoCon">—</span>
+            </div>
+          </div>
+        </div>
+        <div class="cs-ss">
+          <div class="cs-ss-left">
+            <div class="cs-ss-eyebrow">Seguridad Social — Cargo mensual en cuenta bancaria</div>
+            <div class="cs-ss-base">Base de cotización: <strong id="r-base2">—</strong></div>
+            <div class="cs-ss-base">Escala: <span class="cs-tramo-badge" id="r-tramo2">Tramo —</span></div>
+          </div>
+          <div class="cs-ss-right">
+            <div class="cs-cuota-label">Cuota mensual</div>
+            <div class="cs-cuota-value" id="r-cuotaCuenta">—</div>
+            <div class="cs-cuota-sub">empleador + trabajadora · cargo domiciliado</div>
+          </div>
+        </div>
+
+      </div><!-- /cs-block -->
+      <div class="pro-divider">
+        <span class="pd-icon">⚙</span>
+        Información adicional para el profesional
+      </div>
+      <div class="result-summary">
+        <div class="summary-item">
+          <div class="s-label">Horas/mes</div>
+          <div class="s-value" id="r-horas">—</div>
+          <div class="s-sub" id="r-horasSub"></div>
+        </div>
+        <div class="summary-item">
+          <div class="s-label">Retribución total</div>
+          <div class="s-value" id="r-retribucion">—</div>
+          <div class="s-sub">para cotización</div>
+        </div>
+        <div class="summary-item">
+          <div class="s-label">Base cotización</div>
+          <div class="s-value" id="r-base">—</div>
+          <div class="s-sub" id="r-tramo"></div>
+        </div>
+      </div>
+      <table class="cot-table">
+        <thead>
+          <tr>
+            <th scope="col">Concepto</th>
+            <th scope="col">% Empleador</th>
+            <th scope="col">€ Empleador</th>
+            <th scope="col">% Trabajadora</th>
+            <th scope="col">€ Trabajadora</th>
+          </tr>
+        </thead>
+        <tbody id="cot-tbody">
+          <tr><td colspan="5" style="text-align:center; padding:24px; color:var(--text-muted)">Introduce los datos para ver el desglose</td></tr>
+        </tbody>
+      </table>
+      <div class="cost-boxes">
+        <div class="cost-box highlight">
+          <div class="cb-label">Coste mensual empleador</div>
+          <div class="cb-amount" id="r-costeEmpleador">—</div>
+          <div class="cb-sub">Media mensual incl. pagas y cuota SS</div>
+        </div>
+        <div class="cost-box">
+          <div class="cb-label">Cuota SS total</div>
+          <div class="cb-amount" id="r-cuotaTotal" style="color:var(--navy)">—</div>
+          <div class="cb-sub">Empleador + trabajadora</div>
+        </div>
+      </div>
+      <div class="section-divider">Proyección anual</div>
+      <div id="annual-section">
+        <div class="annual-row">
+          <span class="a-label">Salarios anuales (incl. pagas extra)</span>
+          <span class="a-value" id="r-salariosAnuales">—</span>
+        </div>
+        <div class="annual-row">
+          <span class="a-label">Cuotas SS empleador × 12 meses</span>
+          <span class="a-value" id="r-cuotasAnuales">—</span>
+        </div>
+        <div class="annual-row a-total">
+          <span class="a-label">COSTE ANUAL TOTAL EMPLEADOR</span>
+          <span class="a-value" id="r-costeAnual">—</span>
+        </div>
+      </div>
+      <div class="normativa">
+        <strong>Normativa aplicada:</strong> RD 126/2026 — SMI 2026 (1.221 €/mes, 9,55 €/hora) · Tablas de cotización TGSS 2026 · RDL 16/2022 · Tipos Régimen General: CC 23,60% + 4,70%; profesionales 1,50%; desempleo indef. 5,50%/1,55%, temporal 6,70%/1,60%; MEI 0,75%/0,15%; FOGASA 0,20%.<br>
+        <strong class="warn-strong">⚠ Actualización anual obligatoria:</strong> el SMI (y por tanto las bases mínimas de cotización) se fija cada año por Real Decreto. Verificar siempre los valores vigentes en el BOE antes de usar este informe.
+      </div>
+    </div><!-- /card -->
+
+    <!-- Resumen en texto plano: copiable para emails u otros usos.
+         No se incluye en PDF, Word ni Google Docs. -->
+    <div class="resumen-txt-section">
+      <div class="resumen-txt-header">
+        <span class="resumen-txt-title">Resumen para copiar (email, etc.)</span>
+        <button type="button" class="btn-copiar" id="btnCopiar" onclick="copiarResumen()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          Copiar
+        </button>
+      </div>
+      <textarea aria-label="Resumen para copiar" id="resumenTexto" readonly>Introduce los datos para ver el resumen.</textarea>
+    </div>
+    <div class="export-section">
+      <div class="export-title">Exportar informe</div>
+      <div class="export-buttons">
+        <button type="button" class="xbtn xbtn-pdf" onclick="exportPDF()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+          Exportar PDF
+        </button>
+        <button type="button" class="xbtn xbtn-docx" onclick="exportDOCX()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg>
+          Exportar Word (.docx)
+        </button>
+        <button type="button" class="xbtn xbtn-gdocs" onclick="exportGoogleDocs()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+          Copiar para Google Docs
+        </button>
+      </div>
+    </div>
+  </div><!-- /results-panel -->
+
+</div><!-- /container -->
+
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-title" id="modal-title"></div>
+    <div class="modal-body" id="modal-body"></div>
+    <button class="modal-close" onclick="closeModal()">Cerrar</button>
+  </div>
+</div>
+
+
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <h2>Graduado Social</h2>
+        <p>José David Lara Rosa · Graduado Social colegiado n.º 1351 del Colegio Oficial de Graduados Sociales de Cádiz y Ceuta.</p>
+        <p>Despacho virtual con sede en Jerez de la Frontera (Cádiz). Atención exclusivamente online.</p>
+        <a class="footer-seal" href="/#sobre-mi"><img src="/assets/img/sello-graduado-social.svg" alt="Marca Profesional de los Graduados Sociales" width="302" height="176"></a>
+      </div>
+      <div>
+        <h2>Contacto</h2>
+        <ul>
+          <li><a href="mailto:contacto@graduado.social">contacto@graduado.social</a></li>
+          <li><a href="tel:+34607526502">607&nbsp;52&nbsp;65&nbsp;02</a></li>
+          <li><a href="https://www.agelso.com" rel="noopener">AGELSO Asesores</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Información legal</h2>
+        <ul>
+          <li><a href="/aviso-legal.html">Aviso legal</a></li>
+          <li><a href="/privacidad.html">Política de privacidad</a></li>
+          <li><a href="/cookies.html">Política de cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal-line">
+      <span>© 2026 José David Lara Rosa. Todos los derechos reservados.</span>
+      <span>Web sin cookies ni seguimiento.</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
