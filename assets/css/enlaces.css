@@ -1,0 +1,15 @@
+/* Enlaces útiles para profesionales */
+.links-section { background: linear-gradient(180deg, #e6eef8 0%, #ffffff 100%); padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(3rem, 6vw, 4.5rem); }
+.links-index { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 2.4rem; padding: 0; list-style: none; }
+.links-index a { display: block; padding: 0.5rem 1rem; border-radius: 999px; background: var(--white); border: 1px solid var(--line); font-size: 0.88rem; font-weight: 600; text-decoration: none; }
+.links-index a:hover { background: var(--teal); color: var(--white); }
+.links-group { margin-bottom: 2.8rem; scroll-margin-top: 96px; }
+.links-group h2 { font-size: clamp(1.3rem, 2.4vw, 1.6rem); margin-bottom: 1.1rem; }
+.links-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 961px) { .links-grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 960px) { .links-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .links-grid { grid-template-columns: 1fr; } }
+.links-grid a { display: block; height: 100%; padding: 1.15rem 1.25rem; border-radius: 14px; background: var(--white); border: 1px solid var(--line); color: var(--muted); font-size: 0.92rem; line-height: 1.5; text-decoration: none; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+.links-grid a:hover { border-color: var(--sea); box-shadow: var(--shadow); color: var(--muted); }
+.links-grid strong { display: block; margin-bottom: 0.25rem; color: var(--teal); font-size: 1rem; }
+.links-note { max-width: 760px; margin: 0; color: var(--muted); font-size: 0.9rem; }
