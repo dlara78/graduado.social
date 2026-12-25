@@ -200,3 +200,6 @@
 .calc .xbtn-gdocs:hover { background: #166534; }
 .calc .cs-row.cs-neto .cs-label, .calc .cs-row.cs-neto .cs-val { color: #14532d; }
 .calc .cs-row.cs-neto-2 { background: #bbf7d0; margin-top: 4px; }
+.calc [hidden] { display: none; }
+.calc .form-group-modo { margin-bottom: 18px; }
+.calc .cot-table td.cot-vacia { text-align: center; padding: 24px; color: var(--text-muted); }

@@ -181,10 +181,10 @@ function setEntradaMode(mode) {
     b.classList.toggle('active',
       (i===0&&mode==='horas')||(i===1&&mode==='bruto')||(i===2&&mode==='neto'));
   });
-  $('entrada-horas-section').style.display = mode === 'horas' ? '' : 'none';
-  $('entrada-bruto-group').style.display   = mode === 'bruto' ? '' : 'none';
-  $('entrada-neto-group').style.display    = mode === 'neto'  ? '' : 'none';
-  $('pagas-modo-group').style.display      = (mode === 'bruto' || mode === 'neto') ? '' : 'none';
+  $('entrada-horas-section').hidden = mode !== 'horas';
+  $('entrada-bruto-group').hidden   = mode !== 'bruto';
+  $('entrada-neto-group').hidden    = mode !== 'neto' ;
+  $('pagas-modo-group').hidden      = !(mode === 'bruto' || mode === 'neto');
   recalcular();
 }
 
@@ -333,7 +333,7 @@ function renderResults(r) {
   });
   // Filas de totales con estilos especiales
   html += `<tr class="subtotal-row"><td>TOTAL CUOTA SS MENSUAL</td><td></td><td>${fmt(r.cuotaEmpl)}</td><td></td><td>${fmt(r.cuotaTrab)}</td></tr>`;
-  html += `<tr class="total-row"><td colspan="3">CUOTA TOTAL (empleador + trabajadora)</td><td colspan="2" style="text-align:right">${fmt(r.cuotaTotal)}</td></tr>`;
+  html += `<tr class="total-row"><td colspan="3">CUOTA TOTAL (empleador + trabajadora)</td><td colspan="2">${fmt(r.cuotaTotal)}</td></tr>`;
   $('cot-tbody').innerHTML = html;
 
   // Cajas de coste y proyección anual
@@ -445,8 +445,8 @@ function setPago(mode) {
   $('opt-hourly').classList.toggle('selected', mode === 'hourly');
   $('opt-monthly').classList.toggle('selected', mode === 'monthly');
   // Muestra u oculta los campos de salario mensual y pagas extra
-  $('salario-group').style.display = mode === 'monthly' ? '' : 'none';
-  $('pagas-group').style.display   = mode === 'monthly' ? '' : 'none';
+  $('salario-group').hidden = mode !== 'monthly';
+  $('pagas-group').hidden   = mode !== 'monthly';
   if (mode === 'monthly') {
     // Al cambiar a mensual, precarga el SMI proporcional a la jornada actual
     const horas = parseFloat($('horas').value) || 0;
@@ -906,7 +906,17 @@ async function exportGoogleDocs() {
 // INICIALIZACIÓN
 // Se ejecuta cuando el HTML está completamente cargado (DOMContentLoaded).
 // ============================================================
+// Acciones de los botones. El HTML solo indica cuál toca (data-accion, data-valor):
+// la política de seguridad de la página (CSP) no permite código dentro del HTML.
+const ACCIONES = { setEntradaMode, setHoraMode, setPago, toggleCheck, copiarResumen,
+                   exportPDF, exportDOCX, exportGoogleDocs, closeModal };
+
 window.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-accion]').forEach(el =>
+    el.addEventListener('click', () => ACCIONES[el.dataset.accion](el.dataset.valor)));
+  document.querySelectorAll('[data-recalcular]').forEach(el =>
+    el.addEventListener(el.dataset.recalcular, () => recalcular()));
+
   // Inicializa el formulario: primero el modo de horas (actualiza el hint), luego salario mensual
   setHoraMode('semana');
   setPago('monthly');

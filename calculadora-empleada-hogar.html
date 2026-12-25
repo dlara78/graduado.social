@@ -2,6 +2,8 @@
 <html lang="es-ES">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Calculadora de costes del empleo de hogar 2026 | Graduado Social</title>
   <meta name="description" content="Calcula el salario neto, la cuota a la Seguridad Social y el coste anual de una empleada o empleado de hogar en 2026. Herramienta gratuita de José David Lara Rosa, Graduado Social.">
@@ -17,8 +19,8 @@
   <meta property="og:url" content="https://graduado.social/calculadora-empleada-hogar.html">
   <meta property="og:image" content="https://graduado.social/assets/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/assets/css/calculadora.css">
-  <script src="/assets/js/calculadora.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/calculadora.css?v=2">
+  <script src="/assets/js/calculadora.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -55,12 +57,12 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
         Datos del contrato
       </div>
-      <div class="form-group" style="margin-bottom:18px">
+      <div class="form-group form-group-modo">
         <label>Modo de cálculo</label>
         <div class="tab-group">
-          <button type="button" class="tab-btn entrada-tab active" onclick="setEntradaMode('horas')">Por horas</button>
-          <button type="button" class="tab-btn entrada-tab" onclick="setEntradaMode('bruto')">Por salario bruto</button>
-          <button type="button" class="tab-btn entrada-tab" onclick="setEntradaMode('neto')">Por salario neto</button>
+          <button type="button" class="tab-btn entrada-tab active" data-accion="setEntradaMode" data-valor="horas">Por horas</button>
+          <button type="button" class="tab-btn entrada-tab" data-accion="setEntradaMode" data-valor="bruto">Por salario bruto</button>
+          <button type="button" class="tab-btn entrada-tab" data-accion="setEntradaMode" data-valor="neto">Por salario neto</button>
         </div>
       </div>
 
@@ -68,8 +70,8 @@
       <div class="form-group">
         <label for="horas">Jornada</label>
         <div class="tab-group">
-          <button type="button" class="tab-btn hora-tab active" onclick="setHoraMode('semana')">Horas / semana</button>
-          <button type="button" class="tab-btn hora-tab" onclick="setHoraMode('mes')">Horas / mes</button>
+          <button type="button" class="tab-btn hora-tab active" data-accion="setHoraMode" data-valor="semana">Horas / semana</button>
+          <button type="button" class="tab-btn hora-tab" data-accion="setHoraMode" data-valor="mes">Horas / mes</button>
         </div>
         <div class="input-wrap">
           <input type="number" id="horas" value="20" min="1" max="40" step="0.5">
@@ -80,14 +82,14 @@
       <div class="form-group">
         <label>Modalidad de retribución</label>
         <div class="radio-group">
-          <label class="radio-option" id="opt-hourly" onclick="setPago('hourly')">
+          <label class="radio-option" id="opt-hourly" data-accion="setPago" data-valor="hourly">
             <input type="radio" name="pago" value="hourly">
             <div>
               <div class="radio-label">Por horas — SMI 9,55 €/hora</div>
               <div class="radio-desc">Todo incluido (prorratea pagas). Habitual en jornadas parciales.</div>
             </div>
           </label>
-          <label class="radio-option selected" id="opt-monthly" onclick="setPago('monthly')">
+          <label class="radio-option selected" id="opt-monthly" data-accion="setPago" data-valor="monthly">
             <input type="radio" name="pago" value="monthly" checked>
             <div>
               <div class="radio-label">Salario mensual fijo</div>
@@ -96,43 +98,43 @@
           </label>
         </div>
       </div>
-      <div class="form-group" id="salario-group" style="display:none">
+      <div class="form-group" id="salario-group" hidden>
         <label for="salarioMensual">Salario mensual bruto</label>
         <div class="input-wrap">
-          <input type="number" id="salarioMensual" value="1221" min="0" step="10" oninput="recalcular()">
+          <input type="number" id="salarioMensual" value="1221" min="0" step="10" data-recalcular="input">
           <div class="input-unit">€/mes</div>
         </div>
         <div class="hint" id="salarioHint">SMI 2026: 1.221 €/mes · <strong class="warn-strong">⚠ El SMI se actualiza cada año — verificar en BOE</strong></div>
       </div>
-      <div class="form-group" id="pagas-group" style="display:none">
+      <div class="form-group" id="pagas-group" hidden>
         <label for="pagasAnuales">Pagas extraordinarias anuales</label>
         <div class="input-wrap">
-          <input type="number" id="pagasAnuales" value="2442" min="0" step="10" oninput="recalcular()">
+          <input type="number" id="pagasAnuales" value="2442" min="0" step="10" data-recalcular="input">
           <div class="input-unit">€/año</div>
         </div>
         <div class="hint">Mínimo legal: 2 pagas × 30 días. Por defecto = 2 × salario mensual.</div>
       </div>
 
       </div><!-- /entrada-horas-section -->
-      <div id="entrada-bruto-group" class="form-group" style="display:none">
+      <div id="entrada-bruto-group" class="form-group" hidden>
         <label for="entradaBruto">Salario bruto mensual</label>
         <div class="input-wrap">
-          <input type="number" id="entradaBruto" value="1221" min="0" step="10" oninput="recalcular()">
+          <input type="number" id="entradaBruto" value="1221" min="0" step="10" data-recalcular="input">
           <div class="input-unit">€/mes</div>
         </div>
         <div class="hint" id="entradaBrutoHint">SMI 2026: 1.221 €/mes = jornada completa (160 h/mes). Pagas extras = 2 × mensual. Horas calculadas al SMI.</div>
       </div>
-      <div id="entrada-neto-group" class="form-group" style="display:none">
+      <div id="entrada-neto-group" class="form-group" hidden>
         <label for="entradaNeto">Salario neto mensual deseado</label>
         <div class="input-wrap">
-          <input type="number" id="entradaNeto" value="900" min="0" step="10" oninput="recalcular()">
+          <input type="number" id="entradaNeto" value="900" min="0" step="10" data-recalcular="input">
           <div class="input-unit">€/mes</div>
         </div>
         <div class="hint" id="entradaNetoHint">Se calculará el bruto necesario y las horas equivalentes.</div>
       </div>
-      <div id="pagas-modo-group" class="form-group" style="display:none">
+      <div id="pagas-modo-group" class="form-group" hidden>
         <label for="pagasModo">Pagas extraordinarias</label>
-        <select id="pagasModo" onchange="recalcular()">
+        <select id="pagasModo" data-recalcular="change">
           <option value="separadas">Separadas — 2 pagas al año (el salario introducido es el mensual base)</option>
           <option value="prorrateadas">Prorrateadas — ya incluidas en el salario introducido</option>
         </select>
@@ -140,7 +142,7 @@
       </div>
       <div class="form-group">
         <label for="tipoContrato">Tipo de contrato</label>
-        <select id="tipoContrato" onchange="recalcular()">
+        <select id="tipoContrato" data-recalcular="change">
           <option value="indefinido">Indefinido / Fijo-discontinuo</option>
           <option value="temporal">Temporal</option>
         </select>
@@ -150,7 +152,7 @@
       <div class="form-group">
         <label for="especie">Salario en especie mensual</label>
         <div class="input-wrap">
-          <input type="number" id="especie" value="0" min="0" step="10" oninput="recalcular()">
+          <input type="number" id="especie" value="0" min="0" step="10" data-recalcular="input">
           <div class="input-unit">€/mes</div>
         </div>
         <div class="hint">Manutención, alojamiento, etc. Computa en la base de cotización.</div>
@@ -159,7 +161,7 @@
       <div class="form-group">
         <label for="presencia">Horas de presencia — valor mensual</label>
         <div class="input-wrap">
-          <input type="number" id="presencia" value="0" min="0" step="10" oninput="recalcular()">
+          <input type="number" id="presencia" value="0" min="0" step="10" data-recalcular="input">
           <div class="input-unit">€/mes</div>
         </div>
         <div class="hint">Horas de disponibilidad sin trabajo activo (máx. 20 h/semana en cómputo mensual).</div>
@@ -168,21 +170,21 @@
       <div class="form-group">
         <label for="pernocta">Pernocta — valor mensual</label>
         <div class="input-wrap">
-          <input type="number" id="pernocta" value="0" min="0" step="10" oninput="recalcular()">
+          <input type="number" id="pernocta" value="0" min="0" step="10" data-recalcular="input">
           <div class="input-unit">€/mes</div>
         </div>
       </div>
       <div class="section-divider">Bonificaciones al empleador</div>
-      <div class="check-option" id="check-familia" onclick="toggleCheck('familiaNumerosa')">
-        <input type="checkbox" aria-label="Familia numerosa" id="familiaNumerosa" onchange="recalcular()">
+      <div class="check-option" id="check-familia" data-accion="toggleCheck" data-valor="familiaNumerosa">
+        <input type="checkbox" aria-label="Familia numerosa" id="familiaNumerosa" data-recalcular="change">
         <div>
           <div class="check-label">Familia numerosa</div>
           <div class="check-desc">45% en contingencias comunes (sustituye al 20% general). Solo aplicable a una persona contratada.</div>
         </div>
       </div>
 
-      <div class="check-option" id="check-mayor62" onclick="toggleCheck('mayor62')">
-        <input type="checkbox" aria-label="Trabajadora de 62 años o más" id="mayor62" onchange="recalcular()">
+      <div class="check-option" id="check-mayor62" data-accion="toggleCheck" data-valor="mayor62">
+        <input type="checkbox" aria-label="Trabajadora de 62 años o más" id="mayor62" data-recalcular="change">
         <div>
           <div class="check-label">Trabajadora ≥ 62 años</div>
           <div class="check-desc">Reducción adicional del 75% en contingencias comunes del empleador.</div>
@@ -193,7 +195,7 @@
       <div class="form-group">
         <label for="irpf">Tipo de retención IRPF</label>
         <div class="input-wrap">
-          <input type="number" id="irpf" value="0" min="0" max="45" step="0.5" oninput="recalcular()">
+          <input type="number" id="irpf" value="0" min="0" max="45" step="0.5" data-recalcular="input">
           <div class="input-unit">%</div>
         </div>
         <div class="hint">Mínimo habitual en hogar: 2%. Ajustar según situación personal de la trabajadora.</div>
@@ -291,7 +293,7 @@
           </tr>
         </thead>
         <tbody id="cot-tbody">
-          <tr><td colspan="5" style="text-align:center; padding:24px; color:var(--text-muted)">Introduce los datos para ver el desglose</td></tr>
+          <tr><td colspan="5" class="cot-vacia">Introduce los datos para ver el desglose</td></tr>
         </tbody>
       </table>
       <div class="cost-boxes">
@@ -302,7 +304,7 @@
         </div>
         <div class="cost-box">
           <div class="cb-label">Cuota SS total</div>
-          <div class="cb-amount" id="r-cuotaTotal" style="color:var(--navy)">—</div>
+          <div class="cb-amount" id="r-cuotaTotal">—</div>
           <div class="cb-sub">Empleador + trabajadora</div>
         </div>
       </div>
@@ -332,7 +334,7 @@
     <div class="resumen-txt-section">
       <div class="resumen-txt-header">
         <span class="resumen-txt-title">Resumen para copiar (email, etc.)</span>
-        <button type="button" class="btn-copiar" id="btnCopiar" onclick="copiarResumen()">
+        <button type="button" class="btn-copiar" id="btnCopiar" data-accion="copiarResumen">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
           Copiar
         </button>
@@ -342,15 +344,15 @@
     <div class="export-section">
       <div class="export-title">Exportar informe</div>
       <div class="export-buttons">
-        <button type="button" class="xbtn xbtn-pdf" onclick="exportPDF()">
+        <button type="button" class="xbtn xbtn-pdf" data-accion="exportPDF">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
           Exportar PDF
         </button>
-        <button type="button" class="xbtn xbtn-docx" onclick="exportDOCX()">
+        <button type="button" class="xbtn xbtn-docx" data-accion="exportDOCX">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg>
           Exportar Word (.docx)
         </button>
-        <button type="button" class="xbtn xbtn-gdocs" onclick="exportGoogleDocs()">
+        <button type="button" class="xbtn xbtn-gdocs" data-accion="exportGoogleDocs">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
           Copiar para Google Docs
         </button>
@@ -365,7 +367,7 @@
   <div class="modal">
     <div class="modal-title" id="modal-title"></div>
     <div class="modal-body" id="modal-body"></div>
-    <button class="modal-close" onclick="closeModal()">Cerrar</button>
+    <button class="modal-close" data-accion="closeModal">Cerrar</button>
   </div>
 </div>
 
