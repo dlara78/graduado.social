@@ -213,6 +213,9 @@ a.contact-card:hover { color: var(--white); transform: translateY(-2px); backgro
 .site-footer a { color: var(--white); text-decoration: none; }
 .site-footer a:hover { color: var(--mint); text-decoration: underline; }
 .site-footer .legal-line { margin-top: 2.4rem; padding-top: 1.4rem; border-top: 1px solid rgba(255, 255, 255, 0.12); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem; font-size: 0.82rem; color: rgba(255, 255, 255, 0.7); }
+.site-footer .legal-line { align-items: center; }
+.privacy-seal { width: auto; height: 56px; }
+.site-footer a:hover .privacy-seal { opacity: 0.85; }
 .section-head.flush { margin-bottom: 0; }
 .note a.light { color: var(--white); }
 
