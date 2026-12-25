@@ -459,13 +459,10 @@ function setPago(mode) {
   recalcular();
 }
 
-// Invierte el estado de un checkbox y actualiza el estilo visual del contenedor.
-// Se usa para las bonificaciones (familia numerosa, trabajadora ≥ 62 años).
-function toggleCheck(id) {
-  const el = $(id);
-  el.checked = !el.checked;
-  // Determina el ID del contenedor para añadir/quitar la clase 'active'
-  $(`check-${id === 'familiaNumerosa' ? 'familia' : 'mayor62'}`).classList.toggle('active', el.checked);
+// Bonificaciones (familia numerosa, trabajadora ≥ 62 años): el navegador marca la casilla
+// y aquí se resalta su recuadro y se recalcula.
+function actualizarCheck(casilla) {
+  casilla.closest('.check-option').classList.toggle('active', casilla.checked);
   recalcular();
 }
 
@@ -908,7 +905,7 @@ async function exportGoogleDocs() {
 // ============================================================
 // Acciones de los botones. El HTML solo indica cuál toca (data-accion, data-valor):
 // la política de seguridad de la página (CSP) no permite código dentro del HTML.
-const ACCIONES = { setEntradaMode, setHoraMode, setPago, toggleCheck, copiarResumen,
+const ACCIONES = { setEntradaMode, setHoraMode, setPago, copiarResumen,
                    exportPDF, exportDOCX, exportGoogleDocs, closeModal };
 
 window.addEventListener('DOMContentLoaded', () => {
@@ -916,6 +913,8 @@ window.addEventListener('DOMContentLoaded', () => {
     el.addEventListener('click', () => ACCIONES[el.dataset.accion](el.dataset.valor)));
   document.querySelectorAll('[data-recalcular]').forEach(el =>
     el.addEventListener(el.dataset.recalcular, () => recalcular()));
+  document.querySelectorAll('.check-option input').forEach(el =>
+    el.addEventListener('change', () => actualizarCheck(el)));
 
   // Inicializa el formulario: primero el modo de horas (actualiza el hint), luego salario mensual
   setHoraMode('semana');

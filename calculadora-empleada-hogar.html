@@ -20,7 +20,7 @@
   <meta property="og:image" content="https://graduado.social/assets/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/assets/css/calculadora.css?v=2">
-  <script src="/assets/js/calculadora.js?v=2" defer></script>
+  <script src="/assets/js/calculadora.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -175,21 +175,21 @@
         </div>
       </div>
       <div class="section-divider">Bonificaciones al empleador</div>
-      <div class="check-option" id="check-familia" data-accion="toggleCheck" data-valor="familiaNumerosa">
-        <input type="checkbox" aria-label="Familia numerosa" id="familiaNumerosa" data-recalcular="change">
+      <label class="check-option" id="check-familia">
+        <input type="checkbox" aria-label="Familia numerosa" id="familiaNumerosa">
         <div>
           <div class="check-label">Familia numerosa</div>
           <div class="check-desc">45% en contingencias comunes (sustituye al 20% general). Solo aplicable a una persona contratada.</div>
         </div>
-      </div>
+      </label>
 
-      <div class="check-option" id="check-mayor62" data-accion="toggleCheck" data-valor="mayor62">
-        <input type="checkbox" aria-label="Trabajadora de 62 años o más" id="mayor62" data-recalcular="change">
+      <label class="check-option" id="check-mayor62">
+        <input type="checkbox" aria-label="Trabajadora de 62 años o más" id="mayor62">
         <div>
           <div class="check-label">Trabajadora ≥ 62 años</div>
           <div class="check-desc">Reducción adicional del 75% en contingencias comunes del empleador.</div>
         </div>
-      </div>
+      </label>
       <div class="section-divider">Retención IRPF</div>
 
       <div class="form-group">
