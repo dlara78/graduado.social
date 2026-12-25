@@ -1,0 +1,22 @@
+{
+  "Despidos": "despid\\w*|finiquitos?|indemnizacion(es)?|cese",
+  "Nóminas": "nominas?|salari\\w*|sueldos?|pagas? extras?",
+  "Jornada": "jornadas?|fich(ar|a|an|aje|ajes)|registro horario|horas extra\\w*|horarios?|descansos?",
+  "Teletrabajo": "teletrabaj\\w*|trabajo a distancia",
+  "Contratos": "contrat(o|os|ar|acion|aciones)|periodo de prueba|temporalidad",
+  "SeguridadSocial": "seguridad social|cotiza\\w*|cuotas?|tesoreria",
+  "ConciliaciónLaboral": "cmac|papeletas?|acto de conciliacion|conciliacion laboral",
+  "ConciliaciónFamiliar": "conciliacion familiar|excedencias?|reduccion de jornada|maternidad|paternidad|cuidado de (hijos|menores|familiares)",
+  "BajasMédicas": "bajas? medicas?|incapacidad\\w*|mutuas?",
+  "Juzgados": "juzgados?|juicios?|pleitos?|sentencias?|demandas?|tribunal\\w*",
+  "EmpleoDeHogar": "emplead[oa]s? de hogar|empleo de(l)? hogar|servicio domestico|trabajadoras? del hogar",
+  "GraduadoSocial": "graduad[oa]s? social(es)?|colegiad\\w*|nuestra profesion",
+  "Autónomos": "autonom[oa]s?|reta",
+  "Convenios": "convenios?|negociacion colectiva|sindicat\\w*",
+  "InspecciónDeTrabajo": "inspeccion(es)?|inspector\\w*|actas? de infraccion",
+  "Desempleo": "desempleo|sepe|cobrar el paro|ertes?",
+  "Jubilación": "jubila\\w*|pension(es)?",
+  "Vacaciones": "vacaciones|festivos?",
+  "PrevenciónDeRiesgos": "riesgos laborales|accidentes? de trabajo|seguridad y salud",
+  "Igualdad": "igualdad|acoso|discriminacion|brecha salarial"
+}

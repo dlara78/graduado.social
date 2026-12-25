@@ -84,6 +84,8 @@ p { margin: 0 0 1em; }
   .nav .btn { margin-top: 0.9rem; justify-content: center; border-bottom: 0; }
 }
 
+@media (min-width: 941px) and (max-width: 1080px) { .nav { gap: 1.05rem; } .nav a { font-size: 0.86rem; } }
+
 /* ---------- Botones ---------- */
 .btn {
   display: inline-flex; align-items: center; gap: 0.55rem;
