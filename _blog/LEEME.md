@@ -24,5 +24,5 @@ La carpeta `blog/` se rehace entera cada vez: no se edita a mano.
 Sin artículos no se crea la sección ni aparece en el menú.
 
 - Hashtags: salen de `temas.json` (nombre del tema y palabras que lo delatan, en minúsculas y sin tildes).
-- Imagen para redes, opcional: `assets/img/blog/direccion-del-articulo.jpg` (1200 × 630). Si falta, se usa la general.
+- Imagen para redes, opcional: `assets/img/blog/direccion-del-articulo-cuadrada.jpg` (1080 × 1080) o, sin `-cuadrada`, horizontal (1200 × 630). Si falta, se usa la general.
 - Este repositorio es público: no guardes aquí borradores.

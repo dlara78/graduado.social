@@ -72,10 +72,11 @@ def leer(f):
     plano = re.sub(r'[#>*\[\]]', ' ', plano)
     tags = hashtags(d['titulo'], d['resumen'] + ' ' + plano)
     palabras = re.findall(r'\w+', norm(' '.join([d['titulo'], d['resumen'], plano, *tags])))
-    img = f'/assets/img/blog/{f.stem}.jpg'
+    img = next((i for i in (f'/assets/img/blog/{f.stem}-cuadrada.jpg', f'/assets/img/blog/{f.stem}.jpg')
+                if (RAIZ / i[1:]).exists()), '/assets/img/og.jpg')
     return dict(t=d['titulo'], r=d['resumen'], iso=d['fecha'], f=f'{dia.day} de {MESES[dia.month - 1]} de {dia.year}',
                 url=f'/blog/{f.stem}/', slug=f.stem, cuerpo=a_html(m[2]), tags=tags, s=' '.join(dict.fromkeys(palabras)),
-                img=img if (RAIZ / img[1:]).exists() else '/assets/img/og.jpg')
+                img=img)
 
 
 def ul_tags(p):
@@ -106,6 +107,9 @@ def pagina(base, titulo, desc, url, main, img='/assets/img/og.jpg', tipo='websit
     pon(r'(<meta property="og:description" content=").*?(">)', d)
     pon(r'(<meta property="og:url" content=").*?(">)', WEB + url)
     pon(r'(<meta property="og:image" content=").*?(">)', WEB + img)
+    if img.endswith('-cuadrada.jpg'):  # las redes la muestran entera como miniatura, sin recortarla
+        pon(r'(<meta name="twitter:card" content=").*?(">)', 'summary')
+        extra = '  <meta property="og:image:width" content="1080">\n  <meta property="og:image:height" content="1080">\n' + extra
     pon(r'(<link rel="stylesheet" href="/assets/css/)enlaces(\.css">)', 'blog')
     cab = cab.replace('</head>', extra + '</head>')
     return cab + '<main id="contenido">\n' + main + '\n</main>' + pie
