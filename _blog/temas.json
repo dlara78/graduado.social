@@ -18,5 +18,8 @@
   "Jubilación": "jubila\\w*|pension(es)?",
   "Vacaciones": "vacaciones|festivos?",
   "PrevenciónDeRiesgos": "riesgos laborales|accidentes? de trabajo|seguridad y salud",
-  "Igualdad": "igualdad|acoso|discriminacion|brecha salarial"
+  "Igualdad": "igualdad|acoso|discriminacion|brecha salarial",
+  "Ciberseguridad": "ciberseguridad|ciberataques?|phishing|brechas?(?! salarial| de genero)",
+  "Contraseñas": "contrasen\\w*",
+  "ProtecciónDeDatos": "proteccion de datos|datos personales|rgpd|aepd"
 }
